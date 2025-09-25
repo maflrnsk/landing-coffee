@@ -8,7 +8,7 @@
 
 @font-face {
     font-family: 'Playfair Display';
-    src: url('./fonts/Playfair Display-Regular.woff2') format('woff2');
+    src: url('./fonts/PlayfairDisplay-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
     font-family: 'Playfair Display';
-    src: url('./fonts/Playfair Display-Medium.woff2') format('woff2');
+    src: url('./fonts/PlayfairDisplay-Medium.woff2') format('woff2');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
     font-family: 'Playfair Display';
-    src: url('./fonts/Playfair Display-SemiBold.woff2') format('woff2');
+    src: url('./fonts/PlayfairDisplay-SemiBold.woff2') format('woff2');
     font-weight: 600;
     font-style: normal;
     font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
     font-family: 'Playfair Display';
-    src: url('./fonts/Playfair Display-Bold.woff2') format('woff2');
+    src: url('./fonts/PlayfairDisplay-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -248,115 +248,260 @@ svg * {
   }
 }
 
-:root{
-    --color-dark-brown: #442808;
-    --color-brown: #603809;
-    --color-dark-yellow: #F9C06A;
-    --color-yellow: #F9C06A;
-    --color-light-yellow: #FFEED8;
-    --color-dark-white: #FFF9F1;
-    --color-white: #FFFFFF;
-    --color-light-white: #FFFEFC;
-    --color-black: #000000;
-    --color-light-black: #1E1E1E;
-    --color-grey: #707070;
-    --color-gradient: linear-gradient(#1E1E1E; #000000);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
 
-    --border-radius: 24px;
-    --border: 1px solid var(--color-yellow);
-    --font-family-base: 'Playfair Display', serif;
-    --font-family-accent: 'Clicker Script', cursive;
-    --button-height: 48px;
-    --container-width: 1180px;
-    --container-padding-x: 15px;
-    --transition-duration: 0.2s;
+:root{
+  --color-dark-brown: #442808;
+  --color-brown: #603809;
+  --color-dark-yellow: #F9C06A;
+  --color-yellow: #F9C06A;
+  --color-light-yellow: #FFEED8;
+  --color-dark-white: #FFF9F1;
+  --color-white: #FFFFFF;
+  --color-light-white: #FFFEFC;
+  --color-black: #000000;
+  --color-light-black: #1E1E1E;
+  --color-grey: #707070;
+  --color-gradient: linear-gradient(to left, #00000000 0%, #1E1E1E 100%);
+
+  --border-radius: 24px;
+  --border: 1px solid var(--color-yellow);
+  --font-family-base: 'Playfair Display', serif;
+  --font-family-accent: 'Clicker Script', cursive;
+  --button-height: 48px;
+  --container-width: 1180px;
+  --container-padding-x: 15px;
+  --transition-duration: 0.2s;
 }
 
 body{
-    font-family: var(--font-family-base);
-    background-color: var(--color-black);
-    color: var(--color-grey);
-    font-size: 20px;
-    line-height: 34px;
+  font-family: var(--font-family-base);
+  color: var(--color-grey);
+  font-size: 20px;
+  line-height: normal;
+}
+
+.bean-scene{
+  width: 100%;
+  height: 768px;
+  background: 
+      var(--color-gradient),
+      url('./images/coffee-image.jpg') center/cover no-repeat;
 }
 
 .container{
-    max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
-    margin-inline: auto;
-    padding-inline: var(--container-padding-x);
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
 }
 
 h1{
-    font-weight: 700;
-    text-transform: uppercase;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 a, button, input, textarea, svg *{
-    transition-duration: var(--transition-duration);
+  transition-duration: var(--transition-duration);
 }
 
 a{
-    color: var(--color-white);
-    white-space: nowrap;
+  color: var(--color-white);
+  white-space: nowrap;
 }
 
 a:hover{
-    color: var(--color-light-yellow);
+  color: var(--color-light-yellow);
 }
 
 header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    column-gap: 20px;
-    padding: 20px 93px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 20px;
+  padding: 20px 93px 0 93px;
 }
 
 .header-logo{
-    text-decoration: none;
-    font-family: var(--font-family-accent);
-    font-weight: 400;
-    font-size: 35px;
-    white-space: nowrap;
+  text-decoration: none;
+  font-family: var(--font-family-accent);
+  font-weight: 400;
+  font-size: 35px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.header-logo:hover{
+  color: var(--color-white);
 }
 
 .header-menu-list{
-    display: flex;
-    column-gap: 50px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 50px;
 }
 
 .header-menu-link{
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
 }
 
 .header-actions{
-    display: flex;
-    align-items: center;
-    column-gap: 35px;
+  display: flex;
+  align-items: center;
+  column-gap: 35px;
 }
 
 .button{
-    display: inline-flex;
-    height: var(--button-height);
-    align-items: center;
-    padding-inline: 27px;
-    color: var(--color-light-black);
-    font-size: 14px;
-    font-weight: 500;
-    background-color: var(--color-dark-yellow);
-    border: none;
-    border-radius: var(--border-radius);
-    white-space: nowrap;
+  display: inline-flex;
+  height: var(--button-height);
+  align-items: center;
+  padding-inline: 27px;
+  color: var(--color-light-black);
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--color-dark-yellow);
+  border: none;
+  border-radius: var(--border-radius);
+  white-space: nowrap;
+  cursor: default;
 }
 
 .button:hover{
-    background-color: var(--color-light-yellow);
+  background-color: var(--color-light-yellow);
 }
 
 .header-signin-link{
-    color: var(--color-white);
-    font-size: 14px;
-    font-weight: 500;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.banner{
+  margin: 115px 0 95px 93px;
+}
+
+.banner-body{
+  height: 422px;
+}
+
+.banner-text{
+  color: var(--color-white);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.banner-text-below{
+  line-height: 34px;
+}
+
+.banner-title{
+  font-family: var(--font-family-accent);
+  color: var(--color-white);
+  font-size: 220px;
+  font-weight: 400;
+  line-height: 1.32;
+}
+
+.banner-button{
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px){
+  .header{
+    flex-wrap: wrap;
+    padding: 15px 40px;
+  }
+
+  .header-menu{
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .header-signup-button{
+    padding-inline: 20px;
+    height: 39px;
+  }
+
+  .banner{
+    margin: 60px;
+  }
+
+  .banner-text{
+    max-width: 100%; /* пусть занимает всю ширину */
+    min-width: auto;
+  }
+}
+
+@media (max-width: 767px){
+  .header{
+    padding: 10px 20px;
+  }
+
+  .header-signup-buttonn{
+    padding-inline: 10px;
+    height: 30px;
+  }
+
+  .header-menu-list{
+    column-gap: 30px;
+  }
+
+  .header-actions{
+    column-gap: 20px;
+  }
+
+  .header-menu-item{
+    padding: 0;
+    height: 25px;
+  }
+
+  .bean-scene{
+    height: 520px;
+  }
+
+  .banner{
+    margin: 20px;
+  }
+
+  .banner-body{
+    height: auto;
+  }
+
+  .banner-title{
+    font-size: 155px;
+  }
+
+  .banner-text{
+    max-width: 50ch;
+    font-size: 18px;
+  }
+
+  .banner-text-below{
+    line-height: normal;
+  }
+}
+
+@media (max-width: 520px){
+  .banner-text{
+    min-width: 30ch;
+    max-width: 30ch;
+  }
+
+  .bean-scene{
+    height: 550px;
+  }
 }
